@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Artyon · Ide Konten Video</title>
+  <meta name="description" content="Catat ide 1 video konten media sosial, filter kategori 3D, Motion Graphic, dan Video Edit, lalu ubah statusnya menjadi sudah selesai dalam satu klik.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Langsung ke daftar ide</a>
+
+  <noscript>
+    <div class="noscript-banner">
+      Aktifkan JavaScript untuk mencatat ide video, memfilter kategori, dan mengubah status selesai langsung di browser.
+    </div>
+  </noscript>
+
+  <!-- Shared SVG Artwork & Icon Sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="cl">
+        <ellipse cx="70" cy="60" rx="64" ry="9" fill="#e6c49b" opacity=".55"/>
+        <circle cx="30" cy="42" r="24" fill="#f7ebd4"/>
+        <circle cx="62" cy="28" r="30" fill="#f9efdb"/>
+        <circle cx="100" cy="38" r="26" fill="#f7ebd4"/>
+        <circle cx="126" cy="48" r="17" fill="#f4e4c8"/>
+        <rect x="8" y="42" width="132" height="20" rx="10" fill="#f7ebd4"/>
+      </g>
+      <path id="bd" d="M0 0q6-7 12 0q6-7 12 0" fill="none" stroke="#fbf3e2" stroke-width="2.4" stroke-linecap="round"/>
+      <g id="cp">
+        <path d="M0-56C7-40 9-22 8-6L7 0H-7L-8-6C-9-22-7-40 0-56Z" fill="#2f6150"/>
+        <path d="M2-42C6-30 7-16 6-4L3-4C4-16 3-30 2-42Z" fill="#5b9368"/>
+      </g>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <g fill="currentColor" stroke="none">
+          <rect x="3" y="3" width="8" height="8" rx="2"/>
+          <rect x="13" y="3" width="8" height="8" rx="2"/>
+          <rect x="3" y="13" width="8" height="8" rx="2"/>
+          <rect x="13" y="13" width="8" height="8" rx="2"/>
+        </g>
+      </symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24">
+        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/>
+        <path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <path d="M10 9l5 3-5 3z"/>
+      </symbol>
+      <symbol id="i-cut" viewBox="0 0 24 24">
+        <circle cx="6" cy="6" r="2.6"/>
+        <circle cx="6" cy="18" r="2.6"/>
+        <path d="M8 7.6L20 19M8 16.4L20 5"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+      </symbol>
+      <symbol id="i-check-ring" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M8.5 12.5l2.5 2.5 5-5.5"/>
+      </symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="11" fill="#234a50" stroke="none"/>
+        <path d="M7 12.5l3.5 3.5L17 9" stroke="#fff" stroke-width="2.6"/>
+      </symbol>
+      <symbol id="i-ok-light" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M7.5 12.5l3 3 6-6.5" stroke="currentColor" stroke-width="2.3"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24">
+        <path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="#f2b632" stroke="#c98a14" stroke-width="1.2"/>
+        <rect x="9" y="19" width="6" height="3" rx="1" fill="#7a5c2e" stroke="none"/>
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.2"/>
+        <circle cx="12" cy="12" r="7"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke-width="2.6"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7.5"/>
+        <path d="M20 20l-3.8-3.8"/>
+      </symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <!-- Coastal Illustrated Top Navbar -->
+    <header id="main-navbar" class="navbar" aria-label="Header Artyon">
+      <svg class="nbart" viewBox="0 0 1200 76" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="nbg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#1c3f46"/>
+            <stop offset=".55" stop-color="#25525a"/>
+            <stop offset="1" stop-color="#2d6169"/>
+          </linearGradient>
+          <pattern id="w1" width="80" height="18" patternUnits="userSpaceOnUse">
+            <path d="M0 8Q20-2 40 8T80 8V18H0z" fill="#2e6a73"/>
+          </pattern>
+          <pattern id="w2" width="80" height="12" patternUnits="userSpaceOnUse" patternTransform="translate(22 0)">
+            <path d="M0 6Q20-2 40 6T80 6V12H0z" fill="#3b7d86"/>
+          </pattern>
+          <filter id="ngr">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/>
+            <feColorMatrix values="0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .6 0"/>
+          </filter>
+        </defs>
+        <rect width="1200" height="76" fill="url(#nbg)"/>
+        <g fill="#f4e8cf" opacity=".55">
+          <circle cx="380" cy="16" r="1.6"/>
+          <circle cx="640" cy="10" r="1.2"/>
+          <circle cx="940" cy="22" r="1.6"/>
+          <circle cx="1120" cy="12" r="1.2"/>
+          <circle cx="270" cy="26" r="1.2"/>
+          <circle cx="740" cy="30" r="1.2"/>
+        </g>
+        <g opacity=".92">
+          <use href="#cl" transform="translate(470 8) scale(.34)"/>
+          <use href="#cl" transform="translate(800 14) scale(.26)"/>
+          <use href="#cl" transform="translate(1030 2) scale(.3)"/>
+          <use href="#cl" transform="translate(150 20) scale(.22)"/>
+        </g>
+        <use href="#bd" transform="translate(600 24) scale(.8)"/>
+        <use href="#bd" transform="translate(630 36) scale(.5)"/>
+        <use href="#bd" transform="translate(900 30) scale(.7)"/>
+        <polygon points="330,26 330,57 311,57" fill="#f7ebd4"/>
+        <polygon points="335,33 335,57 352,57" fill="#f0c3a0"/>
+        <path d="M306 57h52l-7 9h-38z" fill="#7a4a2c"/>
+        <rect y="58" width="1200" height="18" fill="url(#w1)"/>
+        <rect y="64" width="1200" height="12" fill="url(#w2)"/>
+        <rect width="1200" height="76" filter="url(#ngr)" opacity=".22" style="mix-blend-mode:multiply"/>
+      </svg>
+
+      <a class="logo" href="#top" aria-label="Artyon, halaman utama">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M5 4l25 13L5 30z" fill="#d9693a" stroke="#d9693a" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <span>Artyon</span>
+      </a>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="main">
+      <!-- Coastal Lighthouse Hero Banner -->
+      <div class="hero">
+        <svg viewBox="0 0 1450 350" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#86bcbb"/>
+              <stop offset=".5" stop-color="#bcd7c7"/>
+              <stop offset=".8" stop-color="#ebdcbf"/>
+              <stop offset="1" stop-color="#f3d3a9"/>
+            </linearGradient>
+            <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6d6b0"/>
+              <stop offset="1" stop-color="#eba57d"/>
+            </linearGradient>
+            <linearGradient id="lt" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#e57f4c"/>
+              <stop offset=".6" stop-color="#d9693a"/>
+              <stop offset="1" stop-color="#ad4f2c"/>
+            </linearGradient>
+            <linearGradient id="lc" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#faf0da"/>
+              <stop offset="1" stop-color="#d9c49c"/>
+            </linearGradient>
+            <filter id="gr">
+              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/>
+              <feColorMatrix values="0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .5 0"/>
+            </filter>
+          </defs>
+          <rect width="1450" height="350" fill="url(#hg)"/>
+          <use href="#cl" transform="translate(-4 4) scale(1.5)"/>
+          <use href="#cl" transform="translate(320 68) scale(1.6)"/>
+          <use href="#cl" transform="translate(945 8) scale(1.7)"/>
+          <use href="#cl" transform="translate(985 72) scale(1.6)"/>
+          <use href="#cl" transform="translate(1120 38) scale(1.8)"/>
+          <use href="#cl" transform="translate(1290 2) scale(1.4)"/>
+          <use href="#bd" transform="translate(270 44) scale(1.1)"/>
+          <use href="#bd" transform="translate(650 60)"/>
+          <use href="#bd" transform="translate(798 92) scale(.8)"/>
+          <use href="#bd" transform="translate(850 46) scale(.9)"/>
+          <use href="#bd" transform="translate(900 140) scale(.6)"/>
+          <use href="#bd" transform="translate(1190 30) scale(.8)"/>
+          <path d="M1180 350L1290 250 1370 182 1450 112V350z" fill="#7aa89c"/>
+          <path d="M0 305Q40 288 95 306 130 318 160 350H0z" fill="#7fa7a4"/>
+          <path d="M60 332Q130 298 215 320L262 350H60z" fill="#a9c4a5"/>
+          <path d="M150 350Q320 268 480 300 560 245 700 262 800 228 930 262 1030 285 1090 350z" fill="url(#pk)"/>
+          <path d="M330 350Q520 270 690 308 810 248 930 292 1000 318 1060 350z" fill="#e9a07a"/>
+          <path d="M720 350Q820 268 960 300 1040 325 1090 350z" fill="#efb08a" opacity=".8"/>
+          <path d="M580 350Q740 292 880 320 960 332 1020 350z" fill="#d97f5c"/>
+          <path d="M1290 350Q1310 290 1350 232 1395 160 1450 96V350z" fill="#3a6b53"/>
+          <path d="M1090 300Q1160 278 1240 270 1350 262 1450 205V350H1090z" fill="#92b158"/>
+          <path d="M1040 350Q1160 312 1270 302 1370 296 1450 272V350z" fill="#5f8741"/>
+          <use href="#cp" transform="translate(1348 266) scale(1.5 1.7)"/>
+          <use href="#cp" transform="translate(1374 262) scale(1.7 2)"/>
+          <use href="#cp" transform="translate(1404 256) scale(1.9 2.4)"/>
+          <use href="#cp" transform="translate(1436 252) scale(2.2 2.9)"/>
+          <ellipse cx="1190" cy="262" rx="14" ry="18" fill="#3d6a4a"/>
+          <ellipse cx="1342" cy="258" rx="12" ry="15" fill="#3d6a4a"/>
+          <rect x="1198" y="236" width="38" height="30" fill="#f3ece0"/>
+          <polygon points="1192,238 1217,217 1242,238" fill="#c24c2c"/>
+          <rect x="1236" y="214" width="96" height="52" fill="#f6efe2"/>
+          <polygon points="1226,218 1284,176 1342,218" fill="#c24c2c"/>
+          <polygon points="1236,218 1284,184 1332,218 1332,222 1236,222" fill="#9c3a22"/>
+          <rect x="1318" y="184" width="9" height="24" fill="#8a3a22"/>
+          <rect x="1272" y="196" width="24" height="18" fill="#f6efe2"/>
+          <polygon points="1268,198 1284,184 1300,198" fill="#c24c2c"/>
+          <g fill="#3f5a60">
+            <rect x="1248" y="230" width="11" height="16"/>
+            <rect x="1272" y="230" width="11" height="16"/>
+            <rect x="1296" y="230" width="11" height="16"/>
+            <rect x="1316" y="230" width="9" height="16"/>
+            <rect x="1279" y="200" width="10" height="11"/>
+            <rect x="1208" y="246" width="9" height="12"/>
+          </g>
+          <path d="M912 350L930 292 985 236 1004 228 1068 240 1086 268 1090 350z" fill="#a8685f"/>
+          <path d="M930 292L985 236 1004 228 1030 232 1000 300 985 350H912z" fill="#c08678"/>
+          <path d="M1004 228L1020 300 1000 350M1030 232L1050 310 1040 350" fill="none" stroke="#8a5656" stroke-width="2.5" opacity=".6"/>
+          <path d="M1040 350L1052 296 1068 268H1196L1212 296 1218 350z" fill="#7f7167"/>
+          <rect x="1064" y="268" width="132" height="12" fill="#a48f7e"/>
+          <path d="M1070 296h40M1120 306h50M1090 322h60" stroke="#6b5e55" stroke-width="3" opacity=".6"/>
+          <polygon points="1101,262 1159,262 1149,92 1111,92" fill="url(#lt)"/>
+          <polygon points="1109.1,125 1150.9,125 1152.1,145 1107.9,145" fill="url(#lc)"/>
+          <polygon points="1105.5,185 1154.5,185 1155.6,205 1104.4,205" fill="url(#lc)"/>
+          <rect x="1126" y="166" width="8" height="14" rx="4" fill="#3b3f45"/>
+          <rect x="1126" y="222" width="8" height="14" rx="4" fill="#3b3f45"/>
+          <rect x="1122" y="244" width="16" height="18" rx="2" fill="#5a3a2a"/>
+          <rect x="1096" y="80" width="68" height="12" fill="#234a50"/>
+          <path d="M1100 80v-9M1160 80v-9M1100 71h60" stroke="#234a50" stroke-width="2.5" fill="none"/>
+          <rect x="1116" y="50" width="28" height="30" fill="#f5e1a4" stroke="#234a50" stroke-width="3"/>
+          <rect x="1126" y="60" width="8" height="12" fill="#e98d4b"/>
+          <polygon points="1110,50 1130,28 1150,50" fill="#234a50"/>
+          <circle cx="1130" cy="25" r="3.5" fill="#234a50"/>
+          <path d="M1190 350Q1220 326 1290 330 1380 326 1450 342V350z" fill="#a0604e"/>
+          <rect width="1450" height="350" filter="url(#gr)" opacity=".3" style="mix-blend-mode:multiply"/>
+        </svg>
+
+        <div class="tx">
+          <h1>Ide Kontenmu,<span>Jadi Nyata!</span></h1>
+          <svg class="sw" viewBox="0 0 150 14" aria-hidden="true">
+            <path d="M2 10Q60 2 148 5" stroke="#d9693a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <p>Cari ide konten video, filter kategorinya, lalu tandai selesai begitu tayang.</p>
+        </div>
+      </div>
+
+      <div class="pad">
+        <!-- Floating Search Bar -->
+        <div class="bar-wrap" id="search-bar-wrap">
+          <form class="bar" id="search-form" role="search">
+            <div class="bulb bulb--search" aria-hidden="true">
+              <svg class="ic"><use href="#i-search"/></svg>
+            </div>
+
+            <label class="visually-hidden" for="search-input">Cari ide konten video</label>
+            <input
+              id="search-input"
+              class="bar__input"
+              type="search"
+              placeholder="Cari judul ide, kategori, atau catatan…"
+              maxlength="100"
+              autocomplete="off"
+            >
+
+            <button type="button" id="search-clear" class="bar__clear-btn" aria-label="Hapus pencarian" hidden>Bersihkan</button>
+
+            <button class="save" id="btn-search-submit" type="submit">
+              <svg class="ic ic--stroke" aria-hidden="true"><use href="#i-search"/></svg>
+              <span>Cari</span>
+            </button>
+
+            <svg class="spk" viewBox="0 0 30 30" aria-hidden="true">
+              <path d="M4 4l6 6M18 2l1 8M26 14l-8 2"/>
+            </svg>
+          </form>
+        </div>
+
+        <!-- Main Ideas Workspace View -->
+        <section id="view-ideas" aria-label="Ruang kerja ide konten">
+          <div class="fl">
+            <div class="pills" id="category-pills" role="group" aria-label="Filter kategori video">
+              <button type="button" class="p" data-filter-category="all" aria-pressed="true">
+                <svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>
+                <span>Semua</span>
+                <span class="p__count" data-count-category="all">0</span>
+              </button>
+              <button type="button" class="p" data-filter-category="3d" aria-pressed="false">
+                <svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg>
+                <span>3D</span>
+                <span class="p__count" data-count-category="3d">0</span>
+              </button>
+              <button type="button" class="p" data-filter-category="motion-graphic" aria-pressed="false">
+                <svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>
+                <span>Motion Graphic</span>
+                <span class="p__count" data-count-category="motion-graphic">0</span>
+              </button>
+              <button type="button" class="p" data-filter-category="video-edit" aria-pressed="false">
+                <svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg>
+                <span>Video Edit</span>
+                <span class="p__count" data-count-category="video-edit">0</span>
+              </button>
+            </div>
+
+            <div class="fl-tools">
+              <label class="sel">
+                <span class="visually-hidden">Filter status ide</span>
+                <select id="status-select">
+                  <option value="all">Semua status</option>
+                  <option value="draft">Belum selesai</option>
+                  <option value="done">Sudah selesai</option>
+                </select>
+                <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+              </label>
+
+              <label class="sel">
+                <span class="visually-hidden">Urutkan daftar ide</span>
+                <select id="sort-select">
+                  <option value="newest">Terbaru</option>
+                  <option value="oldest">Terlama</option>
+                  <option value="az">A–Z</option>
+                  <option value="za">Z–A</option>
+                </select>
+                <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+              </label>
+            </div>
+          </div>
+
+          <ul id="idea-list" class="idea-list" role="list"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Undo / Error Bar -->
+  <div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+    <span id="undo-message"></span>
+    <div class="undo-bar__actions">
+      <button type="button" id="btn-undo-action" class="undo-bar__btn" hidden>Urungkan</button>
+      <button type="button" id="btn-undo-dismiss" class="undo-bar__dismiss" aria-label="Tutup pemberitahuan">Tutup</button>
+    </div>
+  </div>
+
+  <script src="./js/store.js" defer></script>
+  <script src="./js/service.js" defer></script>
+  <script src="./js/render.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
