@@ -146,11 +146,9 @@
 
 .sw {
   display: block;
-  width: clamp(130px, 16vw, 190px);
-  height: 14px;
-  margin: 0 0 8px 6px;
-  transform: rotate(-6deg);
-  transform-origin: left;
+  width: 3.3em;
+  height: 0.28em;
+  margin: 0.06em 0 0 0.65em;
 }
 
 .hero p {
