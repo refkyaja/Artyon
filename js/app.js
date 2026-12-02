@@ -68,6 +68,8 @@
       adminIdeaDialogTitle: document.getElementById('admin-idea-dialog-title'),
       adminIdeaForm: document.getElementById('admin-idea-form'),
       adminIdeaId: document.getElementById('admin-idea-id'),
+      adminRawPasteWrap: document.getElementById('admin-raw-paste-wrap'),
+      adminRawPaste: document.getElementById('admin-raw-paste'),
       adminIdeaTitle: document.getElementById('admin-idea-title'),
       adminIdeaTitleErr: document.getElementById('admin-idea-title-err'),
       adminIdeaCatErr: document.getElementById('admin-idea-cat-err'),
@@ -511,6 +513,8 @@
     dom.adminIdeaDialogTitle.textContent = isEdit ? 'Ubah Ide Konten' : 'Tambah Ide Baru';
     dom.adminIdeaTitleErr.textContent = '';
     dom.adminIdeaCatErr.textContent = '';
+    dom.adminRawPaste.value = '';
+    dom.adminRawPasteWrap.hidden = isEdit;
 
     if (isEdit) {
       dom.adminIdeaId.value = idea.id;
@@ -533,7 +537,8 @@
     } else {
       dom.adminIdeaDialog.setAttribute('open', '');
     }
-    dom.adminIdeaTitle.focus();
+    if (isEdit) dom.adminIdeaTitle.focus();
+    else dom.adminRawPaste.focus();
   }
 
   function closeAdminIdeaModal() {
@@ -763,7 +768,19 @@
       if (e.target === dom.authDialog) closeAuthDialog();
     });
 
-    // Admin Idea Modal events
+    // Admin Idea Modal events + Live Raw Text Auto-Fill
+    dom.adminRawPaste.addEventListener('input', function () {
+      var parsed = Service.parseRawIdeaText(dom.adminRawPaste.value);
+      dom.adminIdeaTitle.value = parsed.title;
+      dom.adminIdeaHook.value = parsed.hook;
+      dom.adminIdeaFull.value = parsed.fullIdea;
+      if (parsed.categories.length > 0) {
+        setAdminCategoryCheckboxes(parsed.categories);
+      }
+      dom.adminIdeaTitleErr.textContent = '';
+      dom.adminIdeaCatErr.textContent = '';
+    });
+
     dom.adminIdeaForm.addEventListener('submit', handleAdminIdeaSubmit);
     dom.btnCloseAdminIdea.addEventListener('click', closeAdminIdeaModal);
     dom.btnCancelAdminIdea.addEventListener('click', closeAdminIdeaModal);

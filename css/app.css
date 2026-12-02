@@ -919,6 +919,34 @@
   color: var(--danger);
 }
 
+.field--paste {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card-soft);
+  border: 1.5px dashed rgba(35, 74, 80, 0.25);
+}
+
+.field__hint {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.field--paste {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card-soft);
+  border: 1.5px dashed rgba(35, 74, 80, 0.25);
+}
+
+.field__hint {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
 .admin-cats {
   display: flex;
   flex-wrap: wrap;

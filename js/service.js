@@ -363,6 +363,73 @@
     }
   }
 
+  function detectCategoriesFromText(text) {
+    var lower = String(text || '').toLowerCase();
+    var found = [];
+
+    if (/\b3d\b/.test(lower)) {
+      found.push('3d');
+    }
+    if (/\b2d\b|motion[\s-]?graphic/.test(lower)) {
+      found.push('motion-graphic');
+    }
+    if (/video[\s-]?edit|video\s+rekam|rekam\s+sendiri|dokumenter/.test(lower)) {
+      found.push('video-edit');
+    }
+
+    return found.length > 0 ? found : ['motion-graphic'];
+  }
+
+  function parseRawIdeaText(rawText) {
+    var raw = cleanText(rawText).replace(/\s*\n+\s*/g, ' ');
+    if (!raw) {
+      return { title: '', hook: '', fullIdea: '', categories: [] };
+    }
+
+    var fullIdea = cleanText(rawText);
+    var titlePart = '';
+    var hookPart = '';
+    var hintText = '';
+
+    // Split on em-dash (—), en-dash surrounded by spaces ( – ), or double hyphen ( -- )
+    var dashMatch = raw.match(/\s*(?:—|\s[–-]{1,2}\s)\s*/);
+    if (dashMatch) {
+      var idx = dashMatch.index;
+      titlePart = raw.slice(0, idx).trim();
+      hookPart = raw.slice(idx + dashMatch[0].length).trim();
+    } else {
+      titlePart = raw;
+      hookPart = '';
+    }
+
+    // Extract parenthetical style/category hint from titlePart e.g. "(2D · gaya LANTANG)"
+    var titleParenMatch = titlePart.match(/\(([^)]+)\)\s*$/);
+    if (titleParenMatch) {
+      hintText += ' ' + titleParenMatch[1];
+      titlePart = titlePart.slice(0, titleParenMatch.index).trim();
+    }
+
+    // Extract trailing parenthetical hint from hookPart e.g. "(cocok buat animasi 2D atau 3D)"
+    if (hookPart) {
+      var hookParenMatch = hookPart.match(/\(([^)]+)\)\s*$/);
+      if (hookParenMatch) {
+        hintText += ' ' + hookParenMatch[1];
+        hookPart = hookPart.slice(0, hookParenMatch.index).trim();
+      }
+      // Strip outer quotation marks if hook is wrapped in "..." or “...”
+      hookPart = hookPart.replace(/^[""](.+)[""]$/, '$1').trim();
+    }
+
+    var categories = detectCategoriesFromText(hintText || raw);
+
+    return {
+      title: titlePart.slice(0, 140),
+      hook: hookPart.slice(0, 600),
+      fullIdea: fullIdea,
+      categories: categories
+    };
+  }
+
   global.Cutlist = global.Cutlist || {};
   global.Cutlist.Service = {
     CATEGORIES: CATEGORIES,
@@ -373,6 +440,7 @@
     PLATFORM_LABELS: PLATFORM_LABELS,
     STATUS_LABELS: STATUS_LABELS,
     getIdeaCategories: getIdeaCategories,
+    parseRawIdeaText: parseRawIdeaText,
     validateIdeaInput: validateIdeaInput,
     createIdeaRecord: createIdeaRecord,
     applyIdeaUpdate: applyIdeaUpdate,
