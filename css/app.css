@@ -1071,37 +1071,43 @@
   }
 
   .bar {
-    flex-wrap: wrap;
-    border-radius: 24px;
-    padding: 10px 12px;
-    gap: 10px;
+    flex-wrap: nowrap;
+    border-radius: 999px;
+    padding: 6px 6px 6px 8px;
+    gap: 8px;
   }
 
   .bulb {
-    width: 46px;
-    height: 46px;
+    width: 40px;
+    height: 40px;
   }
 
   .bulb .ic {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   .bar__input {
-    flex-basis: calc(100% - 60px);
-    font-size: 16px;
-    padding: 8px 4px;
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    padding: 6px 2px;
   }
 
   .bar__clear-btn {
-    padding: 9px 14px;
-    font-size: 13.5px;
+    padding: 7px 10px;
+    font-size: 12.5px;
   }
 
   .save {
-    padding: 10px 18px;
-    font-size: 14.5px;
-    margin-left: auto;
+    padding: 9px 15px;
+    font-size: 14px;
+    margin-left: 0;
+  }
+
+  .save .ic {
+    width: 15px;
+    height: 15px;
   }
 
   .spk {
@@ -1109,23 +1115,33 @@
   }
 
   .fl {
-    margin: 18px 0 16px;
-    gap: 10px;
+    margin: 14px 0 14px;
+    gap: 8px;
   }
 
   .pills {
     width: 100%;
-    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 7px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pills::-webkit-scrollbar {
+    display: none;
   }
 
   .p {
-    padding: 8px 13px;
-    font-size: 13.5px;
+    padding: 7px 12px;
+    font-size: 13px;
+    gap: 5px;
+    flex: none;
   }
 
   .p .ic {
-    width: 15px;
-    height: 15px;
+    display: none;
   }
 
   .fl-tools {
@@ -1139,7 +1155,11 @@
   .sel,
   .sel select {
     width: 100%;
-    font-size: 14px;
+    font-size: 13px;
+  }
+
+  .sel select {
+    padding: 8px 28px 8px 12px;
   }
 
   .it {
