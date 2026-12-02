@@ -472,6 +472,13 @@
   min-width: 0;
 }
 
+.ct__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;

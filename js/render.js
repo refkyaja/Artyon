@@ -32,11 +32,18 @@
     var ct = document.createElement('div');
     ct.className = 'ct';
 
-    var catChip = document.createElement('span');
-    catChip.className = 'chip';
-    catChip.appendChild(makeIconUse(CAT_ICONS[idea.category] || 'i-cube'));
-    catChip.appendChild(document.createTextNode(service.CATEGORY_LABELS[idea.category] || idea.category));
-    ct.appendChild(catChip);
+    var cats = service.getIdeaCategories(idea);
+    var chips = document.createElement('div');
+    chips.className = 'ct__chips';
+    for (var c = 0; c < cats.length; c += 1) {
+      var catKey = cats[c];
+      var catChip = document.createElement('span');
+      catChip.className = 'chip';
+      catChip.appendChild(makeIconUse(CAT_ICONS[catKey] || 'i-cube'));
+      catChip.appendChild(document.createTextNode(service.CATEGORY_LABELS[catKey] || catKey));
+      chips.appendChild(catChip);
+    }
+    ct.appendChild(chips);
 
     var titleEl = document.createElement('div');
     titleEl.className = 'tt';
@@ -140,8 +147,13 @@
     };
 
     for (var i = 0; i < scoped.length; i += 1) {
-      var cat = scoped[i].category;
-      if (cat in counts) counts[cat] += 1;
+      var itemCats =
+        Array.isArray(scoped[i].categories) && scoped[i].categories.length > 0
+          ? scoped[i].categories
+          : [scoped[i].category];
+      for (var c = 0; c < itemCats.length; c += 1) {
+        if (itemCats[c] in counts) counts[itemCats[c]] += 1;
+      }
     }
 
     var keys = Object.keys(counts);

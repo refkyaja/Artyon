@@ -1,8 +1,8 @@
 (function (global) {
   'use strict';
 
-  var CACHE_KEY = 'artyon_supabase_cache_v2';
-  var SELECT_FIELDS = 'id,title,category,status,hook,full_idea,created_at,updated_at,completed_at';
+  var CACHE_KEY = 'artyon_supabase_cache_v3';
+  var SELECT_FIELDS = 'id,title,category,categories,status,hook,full_idea,created_at,updated_at,completed_at';
   var REQUEST_TIMEOUT_MS = 10000;
 
   function getConfig() {
@@ -14,10 +14,16 @@
   }
 
   function mapRowToIdea(row) {
+    var cats =
+      Array.isArray(row.categories) && row.categories.length > 0
+        ? row.categories.slice()
+        : [row.category || '3d'];
+
     return {
       id: String(row.id),
       title: row.title || '',
-      category: row.category || '3d',
+      category: cats[0],
+      categories: cats,
       status: row.status === 'done' ? 'done' : 'draft',
       platform: '',
       duration: '',

@@ -179,6 +179,13 @@
     });
   }
 
+  function getIdeaCategories(idea) {
+    if (idea && Array.isArray(idea.categories) && idea.categories.length > 0) {
+      return idea.categories;
+    }
+    return idea && idea.category ? [idea.category] : ['3d'];
+  }
+
   function computeSummary(allIdeas) {
     var byCategory = {
       '3d': { total: 0, done: 0, draft: 0 },
@@ -191,18 +198,18 @@
 
     for (var i = 0; i < allIdeas.length; i += 1) {
       var item = allIdeas[i];
-      var bucket = byCategory[item.category];
+      var cats = getIdeaCategories(item);
       if (item.status === 'done') {
         done += 1;
-        if (bucket) {
-          bucket.total += 1;
-          bucket.done += 1;
-        }
       } else {
         draft += 1;
+      }
+      for (var c = 0; c < cats.length; c += 1) {
+        var bucket = byCategory[cats[c]];
         if (bucket) {
           bucket.total += 1;
-          bucket.draft += 1;
+          if (item.status === 'done') bucket.done += 1;
+          else bucket.draft += 1;
         }
       }
     }
@@ -226,12 +233,17 @@
     var sort = SORTS.indexOf(filters.sort) !== -1 ? filters.sort : 'newest';
 
     var filtered = allIdeas.filter(function (idea) {
-      if (category !== 'all' && idea.category !== category) return false;
+      var cats = getIdeaCategories(idea);
+      if (category !== 'all' && cats.indexOf(category) === -1) return false;
       if (status !== 'all' && idea.status !== status) return false;
       if (search) {
-        var catName = CATEGORY_LABELS[idea.category] || '';
+        var catNames = cats
+          .map(function (c) {
+            return CATEGORY_LABELS[c] || c;
+          })
+          .join(' ');
         var platName = PLATFORM_LABELS[idea.platform] || '';
-        var haystack = [idea.title, idea.hook, idea.duration, catName, platName]
+        var haystack = [idea.title, idea.hook, idea.fullIdea || '', idea.duration, catNames, platName]
           .join(' ')
           .toLowerCase();
         if (haystack.indexOf(search) === -1) return false;
@@ -360,6 +372,7 @@
     CATEGORY_LABELS: CATEGORY_LABELS,
     PLATFORM_LABELS: PLATFORM_LABELS,
     STATUS_LABELS: STATUS_LABELS,
+    getIdeaCategories: getIdeaCategories,
     validateIdeaInput: validateIdeaInput,
     createIdeaRecord: createIdeaRecord,
     applyIdeaUpdate: applyIdeaUpdate,
