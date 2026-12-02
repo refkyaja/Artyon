@@ -140,16 +140,6 @@
     renderAll();
   }
 
-  async function loadSamplesAndReset() {
-    try {
-      var samples = await store.loadSamples();
-      state.ideas = samples;
-      resetAllFilters();
-    } catch (_) {
-      showNotice('Gagal memuat contoh ide.', { tone: 'error' });
-    }
-  }
-
   async function loadData() {
     state.phase = 'loading';
     state.errorMessage = '';
@@ -162,7 +152,7 @@
       renderAll();
     } catch (err) {
       state.phase = 'error';
-      state.errorMessage = err && err.message ? err.message : 'Gagal mengakses penyimpanan lokal browser.';
+      state.errorMessage = err && err.message ? err.message : 'Gagal mengakses database Supabase.';
       renderAll();
     }
   }
@@ -174,17 +164,22 @@
     if (idx === -1) return;
 
     var previous = state.ideas[idx];
-    var updated = Service.toggleIdeaStatus(previous);
+    var optimistic = Service.toggleIdeaStatus(previous);
 
-    state.ideas[idx] = updated;
+    state.ideas[idx] = optimistic;
     renderAll();
 
     try {
-      await store.put(updated);
-    } catch (_) {
+      var persisted = await store.updateStatus(optimistic.id, optimistic.status, optimistic.completedAt);
+      state.ideas[idx] = persisted;
+      renderAll();
+    } catch (err) {
       state.ideas[idx] = previous;
       renderAll();
-      showNotice('Status gagal disimpan ke browser. Coba lagi.', { tone: 'error' });
+      showNotice(
+        err && err.message ? err.message : 'Status gagal disimpan ke Supabase. Coba lagi.',
+        { tone: 'error' }
+      );
     }
   }
 
@@ -302,8 +297,8 @@
         handleToggleStatus(id);
       } else if (action === 'copy') {
         handleCopyIdea(id, btn);
-      } else if (action === 'load-samples') {
-        loadSamplesAndReset();
+      } else if (action === 'reload') {
+        loadData();
       } else if (action === 'reset-filters') {
         resetAllFilters();
       }
