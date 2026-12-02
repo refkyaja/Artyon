@@ -107,18 +107,18 @@
     li.className = 'empty-box';
 
     var h3 = document.createElement('h3');
-    h3.textContent = isDatabaseEmpty ? 'Belum ada ide di database' : 'Ide tidak ditemukan';
+    h3.textContent = isDatabaseEmpty ? 'Belum ada ide konten' : 'Ide tidak ditemukan';
 
     var p = document.createElement('p');
     p.textContent = isDatabaseEmpty
-      ? 'Tambahkan ide baru pada tabel video_ideas di Supabase Dashboard, lalu klik muat ulang.'
+      ? 'Daftar ide konten video masih kosong. Cek lagi nanti atau segarkan untuk melihat pembaruan.'
       : 'Coba ubah kata kunci pencarian, kategori, atau pilihan status.';
 
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn-pill';
     btn.dataset.action = isDatabaseEmpty ? 'reload' : 'reset-filters';
-    btn.textContent = isDatabaseEmpty ? 'Muat ulang data' : 'Tampilkan semua ide';
+    btn.textContent = isDatabaseEmpty ? 'Segarkan' : 'Tampilkan semua ide';
 
     li.appendChild(h3);
     li.appendChild(p);
@@ -175,9 +175,9 @@
       var loadLi = document.createElement('li');
       loadLi.className = 'empty-box';
       var lh = document.createElement('h3');
-      lh.textContent = 'Memuat ide dari Supabase…';
+      lh.textContent = 'Memuat ide konten…';
       var lp = document.createElement('p');
-      lp.textContent = 'Menghubungkan ke database konten video kamu.';
+      lp.textContent = 'Sebentar ya, daftar ide sedang disiapkan.';
       loadLi.appendChild(lh);
       loadLi.appendChild(lp);
       dom.ideaList.appendChild(loadLi);
@@ -188,14 +188,14 @@
       var errLi = document.createElement('li');
       errLi.className = 'empty-box';
       var h = document.createElement('h3');
-      h.textContent = 'Gagal terhubung ke Supabase';
+      h.textContent = 'Daftar ide belum bisa dimuat';
       var p = document.createElement('p');
-      p.textContent = viewState.errorMessage || 'Periksa koneksi internet lalu coba muat ulang.';
+      p.textContent = 'Periksa koneksi internet kamu, lalu coba segarkan lagi.';
       var retryBtn = document.createElement('button');
       retryBtn.type = 'button';
       retryBtn.className = 'btn-pill';
       retryBtn.dataset.action = 'reload';
-      retryBtn.textContent = 'Coba muat ulang';
+      retryBtn.textContent = 'Coba lagi';
       errLi.appendChild(h);
       errLi.appendChild(p);
       errLi.appendChild(retryBtn);
