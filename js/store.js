@@ -175,6 +175,98 @@
     return Object.assign({}, updated);
   };
 
+  async function supabaseRpc(fnName, params) {
+    var cfg = getConfig();
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = null;
+
+    if (controller) {
+      timer = setTimeout(function () {
+        controller.abort();
+      }, REQUEST_TIMEOUT_MS);
+    }
+
+    try {
+      var res = await global.fetch(cfg.url + '/rest/v1/rpc/' + fnName, {
+        method: 'POST',
+        headers: {
+          apikey: cfg.publishableKey,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(params || {}),
+        signal: controller ? controller.signal : undefined
+      });
+
+      if (!res.ok) {
+        var detail = '';
+        try {
+          var errJson = await res.json();
+          detail = errJson && errJson.message ? errJson.message : '';
+        } catch (_) {
+          // Ignore non-JSON error
+        }
+        throw new Error(detail || 'Permintaan admin gagal (' + res.status + ').');
+      }
+
+      if (res.status === 204) return null;
+      return await res.json();
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('Koneksi ke Supabase terlalu lama.');
+      }
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  IdeaStore.prototype.adminLogin = async function (code) {
+    return supabaseRpc('admin_login', { p_code: code });
+  };
+
+  IdeaStore.prototype.adminVerifySession = async function (token) {
+    if (!token) return false;
+    return Boolean(await supabaseRpc('admin_verify_session', { p_token: token }));
+  };
+
+  IdeaStore.prototype.adminLogout = async function (token) {
+    if (!token) return;
+    await supabaseRpc('admin_logout', { p_token: token });
+  };
+
+  IdeaStore.prototype.adminChangeCode = async function (token, newCode) {
+    return Boolean(await supabaseRpc('admin_change_code', { p_token: token, p_new_code: newCode }));
+  };
+
+  IdeaStore.prototype.adminCreateIdea = async function (token, payload) {
+    var row = await supabaseRpc('admin_create_idea', {
+      p_token: token,
+      p_title: payload.title,
+      p_categories: payload.categories,
+      p_hook: payload.hook || '',
+      p_full_idea: payload.fullIdea || '',
+      p_status: payload.status || 'draft'
+    });
+    return mapRowToIdea(row);
+  };
+
+  IdeaStore.prototype.adminUpdateIdea = async function (token, id, payload) {
+    var row = await supabaseRpc('admin_update_idea', {
+      p_token: token,
+      p_id: Number(id),
+      p_title: payload.title,
+      p_categories: payload.categories,
+      p_hook: payload.hook || '',
+      p_full_idea: payload.fullIdea || '',
+      p_status: payload.status || 'draft'
+    });
+    return mapRowToIdea(row);
+  };
+
+  IdeaStore.prototype.adminDeleteIdea = async function (token, id) {
+    return Boolean(await supabaseRpc('admin_delete_idea', { p_token: token, p_id: Number(id) }));
+  };
+
   global.Cutlist = global.Cutlist || {};
   global.Cutlist.IdeaStore = IdeaStore;
 })(window);

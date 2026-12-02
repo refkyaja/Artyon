@@ -341,9 +341,130 @@
 
           <ul id="idea-list" class="idea-list" role="list"></ul>
         </section>
+
+        <!-- Hidden Admin Dashboard View (Unlocked via Ctrl+X + Access Code) -->
+        <section id="view-admin" class="admin-panel" hidden aria-labelledby="admin-heading">
+          <div class="admin-head">
+            <div>
+              <h2 id="admin-heading">Dashboard Admin</h2>
+              <p class="admin-sub" id="admin-stats-text">Kelola seluruh ide konten video.</p>
+            </div>
+            <div class="admin-head__actions">
+              <button type="button" id="btn-admin-add" class="save">+ Tambah Ide</button>
+              <button type="button" id="btn-admin-code" class="btn-pill btn-pill--soft">Ganti Kode</button>
+              <button type="button" id="btn-admin-back" class="btn-pill btn-pill--soft">Tutup Dashboard</button>
+              <button type="button" id="btn-admin-logout" class="btn-pill btn-pill--danger">Keluar</button>
+            </div>
+          </div>
+
+          <ul id="admin-idea-list" class="admin-list" role="list"></ul>
+        </section>
       </div>
     </main>
   </div>
+
+  <!-- Ctrl+X Admin Access Code Dialog -->
+  <dialog id="admin-auth-dialog" class="dialog" aria-labelledby="admin-auth-title">
+    <form id="admin-auth-form" class="dialog__inner" novalidate>
+      <div class="dialog__header">
+        <h2 id="admin-auth-title">Akses Dashboard Admin</h2>
+        <button type="button" id="btn-close-auth" class="dialog__close" aria-label="Tutup dialog">×</button>
+      </div>
+      <div class="field">
+        <label for="admin-code-input">Masukkan kode akses</label>
+        <input
+          type="password"
+          id="admin-code-input"
+          autocomplete="current-password"
+          placeholder="Masukkan kode admin…"
+        >
+        <p id="admin-auth-err" class="field__err" role="alert"></p>
+      </div>
+      <div class="dialog__footer">
+        <button type="button" id="btn-cancel-auth" class="btn-pill btn-pill--soft">Batal</button>
+        <button type="submit" id="btn-submit-auth" class="save">Masuk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Admin Create / Edit Idea Dialog -->
+  <dialog id="admin-idea-dialog" class="dialog" aria-labelledby="admin-idea-dialog-title">
+    <form id="admin-idea-form" class="dialog__inner" novalidate>
+      <div class="dialog__header">
+        <h2 id="admin-idea-dialog-title">Tambah Ide Baru</h2>
+        <button type="button" id="btn-close-admin-idea" class="dialog__close" aria-label="Tutup dialog">×</button>
+      </div>
+
+      <input type="hidden" id="admin-idea-id">
+
+      <div class="field">
+        <label for="admin-idea-title">Judul ide (wajib)</label>
+        <input type="text" id="admin-idea-title" maxlength="140" autocomplete="off" placeholder="Judul singkat ide video…">
+        <p id="admin-idea-title-err" class="field__err"></p>
+      </div>
+
+      <div class="field">
+        <label>Kategori (bisa pilih 1 atau 2)</label>
+        <div class="admin-cats" role="group" aria-label="Pilih kategori ide">
+          <label class="admin-cat-check">
+            <input type="checkbox" name="admin-cat" value="3d">
+            <span>3D</span>
+          </label>
+          <label class="admin-cat-check">
+            <input type="checkbox" name="admin-cat" value="motion-graphic">
+            <span>Motion Graphic</span>
+          </label>
+          <label class="admin-cat-check">
+            <input type="checkbox" name="admin-cat" value="video-edit">
+            <span>Video Edit</span>
+          </label>
+        </div>
+        <p id="admin-idea-cat-err" class="field__err"></p>
+      </div>
+
+      <div class="field">
+        <label for="admin-idea-status">Status</label>
+        <select id="admin-idea-status">
+          <option value="draft">Belum selesai</option>
+          <option value="done">Sudah selesai</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="admin-idea-hook">Ringkasan / hook di kartu (opsional)</label>
+        <textarea id="admin-idea-hook" maxlength="600" placeholder="Kalimat singkat yang tampil di kartu…"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="admin-idea-full">Versi panjang / asli untuk Copy Ide</label>
+        <textarea id="admin-idea-full" class="textarea--tall" placeholder="Isi lengkap atau naskah asli yang akan disalin saat tombol Copy Ide diklik…"></textarea>
+      </div>
+
+      <div class="dialog__footer">
+        <button type="button" id="btn-cancel-admin-idea" class="btn-pill btn-pill--soft">Batal</button>
+        <button type="submit" id="btn-save-admin-idea" class="save">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Admin Change Access Code Dialog -->
+  <dialog id="admin-code-dialog" class="dialog" aria-labelledby="admin-code-dialog-title">
+    <form id="admin-code-form" class="dialog__inner" novalidate>
+      <div class="dialog__header">
+        <h2 id="admin-code-dialog-title">Ganti Kode Akses</h2>
+        <button type="button" id="btn-close-code-dialog" class="dialog__close" aria-label="Tutup dialog">×</button>
+      </div>
+      <div class="field">
+        <label for="admin-new-code">Kode akses baru (minimal 4 karakter)</label>
+        <input type="password" id="admin-new-code" autocomplete="new-password" placeholder="Masukkan kode baru…">
+        <p id="admin-new-code-err" class="field__err" role="alert"></p>
+      </div>
+      <div class="dialog__footer">
+        <button type="button" id="btn-cancel-code-dialog" class="btn-pill btn-pill--soft">Batal</button>
+        <button type="submit" id="btn-save-new-code" class="save">Simpan Kode</button>
+      </div>
+    </form>
+  </dialog>
 
   <!-- Floating Undo / Error Bar -->
   <div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
