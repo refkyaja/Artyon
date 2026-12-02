@@ -36,20 +36,6 @@
     return typeof value === 'string' ? value.trim() : '';
   }
 
-  function sanitizeHttpUrl(raw) {
-    var trimmed = cleanText(raw);
-    if (!trimmed) return { ok: true, value: '' };
-    try {
-      var parsed = new URL(trimmed);
-      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        return { ok: false, value: '' };
-      }
-      return { ok: true, value: parsed.toString() };
-    } catch (_) {
-      return { ok: false, value: '' };
-    }
-  }
-
   function validateIdeaInput(input, options) {
     var partial = Boolean(options && options.partial);
     var errors = {};
@@ -108,13 +94,8 @@
       }
     }
 
-    if (!partial || 'referenceUrl' in input) {
-      var urlCheck = sanitizeHttpUrl(input.referenceUrl);
-      if (!urlCheck.ok) {
-        errors.referenceUrl = 'Tautan referensi harus diawali http:// atau https://.';
-      } else {
-        data.referenceUrl = urlCheck.value;
-      }
+    if (!partial || 'fullIdea' in input) {
+      data.fullIdea = cleanText(input.fullIdea);
     }
 
     if ('status' in input) {
@@ -153,7 +134,7 @@
         platform: result.data.platform,
         duration: result.data.duration,
         hook: result.data.hook,
-        referenceUrl: result.data.referenceUrl,
+        fullIdea: result.data.fullIdea || '',
         createdAt: now,
         updatedAt: now,
         completedAt: status === 'done' ? now : null
@@ -332,7 +313,7 @@
         platform: check.data.platform,
         duration: check.data.duration,
         hook: check.data.hook,
-        referenceUrl: check.data.referenceUrl,
+        fullIdea: check.data.fullIdea || '',
         createdAt: cleanText(entry.createdAt) || now,
         updatedAt: cleanText(entry.updatedAt) || now,
         completedAt: status === 'done' ? cleanText(entry.completedAt) || now : null

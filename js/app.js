@@ -207,10 +207,13 @@
     });
     if (!idea) return;
 
-    var catLabel = Service.CATEGORY_LABELS[idea.category] || idea.category;
-    var lines = ['[' + catLabel + '] ' + idea.title];
-    if (idea.hook) lines.push(idea.hook);
-    var textToCopy = lines.join('\n');
+    var textToCopy = (idea.fullIdea || '').trim();
+    if (!textToCopy) {
+      var catLabel = Service.CATEGORY_LABELS[idea.category] || idea.category;
+      var lines = ['[' + catLabel + '] ' + idea.title];
+      if (idea.hook) lines.push(idea.hook);
+      textToCopy = lines.join('\n');
+    }
 
     var copied = false;
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {

@@ -63,16 +63,6 @@
     }
     meta.appendChild(timeSpan);
 
-    if (idea.referenceUrl) {
-      var refLink = document.createElement('a');
-      refLink.className = 'mt__link';
-      refLink.href = idea.referenceUrl;
-      refLink.target = '_blank';
-      refLink.rel = 'noopener noreferrer';
-      refLink.textContent = 'Buka referensi';
-      meta.appendChild(refLink);
-    }
-
     ct.appendChild(meta);
 
     // Card Actions: Copy Ide + Tandai Selesai ONLY

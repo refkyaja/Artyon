@@ -1,8 +1,8 @@
 (function (global) {
   'use strict';
 
-  var CACHE_KEY = 'artyon_supabase_cache_v1';
-  var SELECT_FIELDS = 'id,title,category,status,hook,reference_url,created_at,updated_at,completed_at';
+  var CACHE_KEY = 'artyon_supabase_cache_v2';
+  var SELECT_FIELDS = 'id,title,category,status,hook,full_idea,created_at,updated_at,completed_at';
   var REQUEST_TIMEOUT_MS = 10000;
 
   function getConfig() {
@@ -22,7 +22,7 @@
       platform: '',
       duration: '',
       hook: row.hook || '',
-      referenceUrl: row.reference_url || '',
+      fullIdea: row.full_idea || '',
       createdAt: row.created_at || new Date().toISOString(),
       updatedAt: row.updated_at || row.created_at || new Date().toISOString(),
       completedAt: row.completed_at || null
